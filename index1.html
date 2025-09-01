@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civic Pulse - Community Engagement Platform</title>
+    <meta name="description" content="Report local issues, vote on community priorities, and engage in democratic decision-making for neighborhood improvement.">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Dark Theme Variables with Shiny Purple & White */
+            --bg-primary: #0a0a1a;
+            --bg-secondary: #1a1a2e;
+            --bg-tertiary: #16213e;
+            --text-primary: #ffffff;
+            --text-secondary: #e2e8f0;
+            --text-muted: #94a3b8;
+            --purple-primary: #9333ea;
+            --purple-secondary: #a855f7;
+            --purple-light: #c084fc;
+            --purple-glow: #7c3aed;
+            --white-glow: #ffffff;
+            --border-color: rgba(147, 51, 234, 0.2);
+            --shadow-light: rgba(147, 51, 234, 0.3);
+            --shadow-medium: rgba(147, 51, 234, 0.4);
+            --shadow-glow: rgba(147, 51, 234, 0.6);
+            --nav-bg: rgba(10, 10, 26, 0.95);
+            --card-bg: rgba(26, 26, 46, 0.8);
+            --gradient-hero: linear-gradient(135deg, #1a1a2e 0%, #0a0a1a 100%);
+            --gradient-cta: linear-gradient(135deg, #9333ea, #a855f7, #c084fc);
+            --gradient-text: linear-gradient(90deg, #9333ea, #a855f7, #ffffff);
+            --gradient-shine: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+            --glow-purple: 0 0 20px rgba(147, 51, 234, 0.6), 0 0 40px rgba(147, 51, 234, 0.4), 0 0 60px rgba(147, 51, 234, 0.2);
+            --glow-white: 0 0 15px rgba(255, 255, 255, 0.3), 0 0 30px rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Enhanced Navigation with Shine Effects */
+        .navbar {
+            background: var(--nav-bg) !important;
+            backdrop-filter: blur(20px);
+            box-shadow: var(--glow-purple);
+            border-bottom: 2px solid var(--purple-primary);
+            padding: 1rem 0;
+            position: relative;
+        }
+
+        .navbar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-cta);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        .navbar-brand {
+            color: var(--text-primary) !important;
+            font-weight: 700;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            text-shadow: var(--glow-white);
+        }
+
+        .navbar-brand .brand-icon {
+            color: var(--purple-light);
+            margin-right: 0.5rem;
+            font-size: 1.8rem;
+            filter: drop-shadow(0 0 10px var(--purple-glow));
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px var(--purple-glow)); }
+            50% { transform: scale(1.1); filter: drop-shadow(0 0 20px var(--purple-glow)); }
+        }
+
+        .nav-link {
+            color: var(--text-secondary) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-shine);
+            transition: left 0.6s;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--white-glow) !important;
+            background: linear-gradient(45deg, var(--purple-primary), var(--purple-secondary));
+            box-shadow: var(--glow-purple);
+            text-shadow: var(--glow-white);
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            color: var(--white-glow) !important;
+            background: var(--gradient-cta);
+            box-shadow: var(--glow-purple);
+            text-shadow: var(--glow-white);
+        }
+
+        /* Remove theme dropdown - single dark theme only */
+        .theme-info {
+            background: var(--card-bg);
+            border: 2px solid var(--purple-primary);
+            border-radius: 12px;
+            padding: 8px 16px;
+            margin-left: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--glow-purple);
+        }
+
+        .theme-info i {
+            color: var(--purple-light);
+            font-size: 1rem;
+        }
+
+        .theme-info span {
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-shadow: var(--glow-white);
+        }
+        }
+
+        .theme-menu.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .theme-menu::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            right: 20px;
+            width: 16px;
+            height: 16px;
+            background: var(--card-bg);
+            border-left: 2px solid var(--border-color);
+            border-top: 2px solid var(--border-color);
+            transform: rotate(45deg);
+        }
+
+        .theme-option {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            margin: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-option:hover {
+            background: var(--purple-light);
+            transform: translateX(5px);
+        }
+
+        .theme-option.active {
+            background: var(--purple-primary);
+            color: white;
+        }
+
+        .theme-option.active .theme-option-icon {
+            color: white;
+        }
+
+        .theme-option-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: var(--purple-primary);
+            font-size: 1.1rem;
+        }
+
+        .theme-option-text {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .theme-option.active .theme-option-text {
+            color: white;
+        }
+
+        .theme-option::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: var(--purple-primary);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .theme-option.active::before {
+            transform: scaleY(1);
+        }
+
+        /* Enhanced Shiny Buttons */
+        .btn-primary {
+            background: var(--gradient-cta);
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--glow-purple);
+            color: var(--white-glow);
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-shine);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(147, 51, 234, 0.4), var(--glow-purple);
+            filter: brightness(1.2);
+        }
+
+        .btn-outline-primary {
+            border: 2px solid var(--purple-primary);
+            color: var(--purple-light);
+            border-radius: 12px;
+            padding: 10px 22px;
+            font-weight: 600;
+            background: transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(147, 51, 234, 0.1);
+        }
+
+        .btn-outline-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-cta);
+            transition: left 0.3s;
+            z-index: -1;
+        }
+
+        .btn-outline-primary:hover::before {
+            left: 0;
+        }
+
+        .btn-outline-primary:hover {
+            color: var(--white-glow);
+            border-color: var(--purple-light);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: var(--glow-purple);
+            text-shadow: var(--glow-white);
+        }
+
+        /* Enhanced Hero Section with Shine */
+        .hero-section {
+            background: var(--gradient-hero);
+            padding: 140px 0 100px;
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: -200px;
+            left: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--shadow-glow) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite, glow 4s ease-in-out infinite;
+        }
+
+        .hero-section::after {
+            content: "";
+            position: absolute;
+            bottom: -250px;
+            right: -250px;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, var(--shadow-glow) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse, glow 6s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: var(--glow-white);
+        }
+
+        .hero-section h1 span {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s ease-in-out infinite, textGlow 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px var(--purple-glow));
+        }
+
+        @keyframes textGlow {
+            0%, 100% { filter: drop-shadow(0 0 10px var(--purple-glow)); }
+            50% { filter: drop-shadow(0 0 20px var(--purple-glow)); }
+        }
+
+        @keyframes shimmer {
+            0%, 100% { filter: brightness(1) drop-shadow(0 0 10px var(--purple-glow)); }
+            50% { filter: brightness(1.3) drop-shadow(0 0 20px var(--purple-glow)); }
+        }
+
+        .hero-section .lead {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Enhanced Shiny Feature Cards */
+        .feature-card-static {
+            border-radius: 20px;
+            padding: 2.5rem;
+            background: var(--card-bg);
+            box-shadow: var(--glow-purple);
+            transition: all 0.4s ease;
+            border: 2px solid var(--purple-primary);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-card-static::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-cta);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        .feature-card-static::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(147, 51, 234, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            animation: rotate 10s linear infinite;
+        }
+
+        .feature-card-static:hover::after {
+            opacity: 1;
+        }
+
+        .feature-card-static:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 70px rgba(147, 51, 234, 0.4), var(--glow-purple);
+            border-color: var(--purple-light);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-cta);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--glow-purple);
+            position: relative;
+            z-index: 2;
+        }
+
+        .feature-icon::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: var(--gradient-cta);
+            border-radius: 18px;
+            z-index: -1;
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .feature-icon i {
+            font-size: 2rem;
+            color: var(--white-glow);
+            text-shadow: var(--glow-white);
+            z-index: 2;
+        }
+
+        .feature-card-static h4 {
+            color: var(--white-glow);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            text-shadow: var(--glow-white);
+            position: relative;
+            z-index: 2;
+        }
+
+        .feature-card-static p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Enhanced Shiny CTA Section */
+        .cta-section {
+            background: var(--gradient-cta);
+            border-radius: 24px;
+            margin: 100px auto;
+            padding: 80px 40px;
+            position: relative;
+            overflow: hidden;
+            max-width: 1200px;
+            box-shadow: var(--glow-purple);
+            border: 2px solid var(--purple-light);
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255,255,255,0.1), transparent, rgba(255,255,255,0.1), transparent);
+            animation: rotate 15s linear infinite;
+        }
+
+        .cta-section::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            background: var(--gradient-cta);
+            border-radius: 22px;
+            z-index: 1;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-section h2 {
+            text-shadow: var(--glow-white);
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.3));
+        }
+
+        .cta-section .btn-light {
+            background: var(--white-glow);
+            color: var(--purple-primary);
+            border: none;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(255,255,255,0.3);
+            text-shadow: none;
+        }
+
+        .cta-section .btn-light:hover {
+            background: var(--white-glow);
+            color: var(--purple-primary);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255,255,255,0.4);
+        }
+
+        /* Enhanced Footer */
+        footer {
+            background: var(--bg-tertiary);
+            border-top: 1px solid var(--border-color);
+        }
+
+        footer h5, footer h6 {
+            color: var(--purple-primary);
+        }
+
+        footer .text-muted {
+            color: var(--text-muted) !important;
+        }
+
+        .social-links a {
+            color: var(--purple-primary);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .social-links a:hover {
+            color: var(--purple-secondary);
+            transform: translateY(-3px);
+        }
+
+        /* Enhanced Form Elements */
+        .form-control {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 10px;
+            padding: 12px 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            background: var(--card-bg);
+            border-color: var(--purple-primary);
+            color: var(--text-primary);
+            box-shadow: 0 0 0 3px var(--shadow-light);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 100px 0 60px;
+                text-align: center;
+            }
+            
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+            
+            .theme-dropdown {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+            
+            .theme-menu {
+                position: fixed;
+                top: auto;
+                bottom: 10px;
+                right: 10px;
+                left: 10px;
+                width: auto;
+                min-width: auto;
+            }
+            
+            .navbar-nav {
+                text-align: center;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading animation for theme switch */
+        .theme-switching {
+            pointer-events: none;
+        }
+
+        /* Enhanced section styling */
+        section {
+            position: relative;
+        }
+
+        .section-title {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body>
+    <!-- Enhanced Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-vote-yea brand-icon"></i>
+                CivicPulse
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">
+                            <i class="fas fa-home me-1"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/about.html">
+                            <i class="fas fa-info-circle me-1"></i>About
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/contact.html">
+                            <i class="fas fa-envelope me-1"></i>Contact
+                        </a>
+                    </li>
+                </ul>
+                <div class="navbar-nav d-flex flex-row align-items-center">
+                    <a href="auth/login.html" class="btn btn-outline-primary me-2">
+                        <i class="fas fa-sign-in-alt me-1"></i>Login
+                    </a>
+                    <a href="auth/register.html" class="btn btn-primary me-2">
+                        <i class="fas fa-user-plus me-1"></i>Register
+                    </a>
+                    <div class="theme-dropdown" id="themeDropdown">
+                        <div class="theme-toggle" onclick="toggleThemeMenu()" id="themeToggle">
+                            <i class="fas fa-palette" id="themeIcon"></i>
+                        </div>
+                        <div class="theme-menu" id="themeMenu">
+                            <div class="theme-option" onclick="setTheme('light')" id="lightOption">
+                                <div class="theme-option-icon">
+                                    <i class="fas fa-sun"></i>
+                                </div>
+                                <div class="theme-option-text">Light Mode</div>
+                            </div>
+                            <div class="theme-option" onclick="setTheme('dark')" id="darkOption">
+                                <div class="theme-option-icon">
+                                    <i class="fas fa-moon"></i>
+                                </div>
+                                <div class="theme-option-text">Dark Mode</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Enhanced Hero Section -->
+    <section class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4">
+                Empower Your <span>Community</span>
+            </h1>
+            <p class="lead mb-4">
+                Report local issues, vote on community priorities, and engage in democratic decision-making for neighborhood improvement.
+            </p>
+            <div>
+                <a href="auth/register.html" class="btn btn-primary btn-lg me-3">
+                    <i class="fas fa-rocket me-2"></i>Get Started
+                </a>
+                <a href="#features" class="btn btn-outline-primary btn-lg">
+                    <i class="fas fa-info-circle me-2"></i>Learn More
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Features Section -->
+    <section id="features" class="py-5" style="margin-top: 80px;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold section-title">Platform Features</h2>
+                <p class="lead" style="color: var(--text-secondary);">Everything you need for effective community engagement</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card-static h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Secure Authentication</h4>
+                        <p>Special Login ID system with document verification ensures only verified community members participate in democratic processes.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card-static h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <h4>Issue Reporting</h4>
+                        <p>Report local problems with images and detailed descriptions. Track progress from submission to resolution with real-time updates.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card-static h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-poll"></i>
+                        </div>
+                        <h4>Community Voting</h4>
+                        <p>Democratic upvote/downvote system helps prioritize the most important community concerns and drives positive change.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced CTA Section -->
+    <section class="cta-section text-center text-white">
+        <div class="container">
+            <h2 class="display-5 fw-bold mb-4">Ready to Make a Difference?</h2>
+            <p class="lead mb-4">Join thousands of citizens improving their communities through democratic participation and civic engagement.</p>
+            <a href="auth/register.html" class="btn btn-light btn-lg">
+                <i class="fas fa-users me-2"></i>Join CivicPulse Today
+            </a>
+        </div>
+    </section>
+
+    <!-- Enhanced Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-vote-yea me-2"></i>
+                        CivicPulse
+                    </h5>
+                    <p class="text-muted">Empowering communities through democratic participation and local issue resolution. Building stronger neighborhoods together.</p>
+                    <div class="social-links">
+                        <a href="#" class="me-3" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="me-3" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="me-3" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold mb-3">Platform</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="pages/about.html" class="text-muted">About Us</a></li>
+                        <li class="mb-2"><a href="pages/contact.html" class="text-muted">Contact</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold mb-3">Community</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-muted">Guidelines</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted">Help Center</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted">Forum</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h6 class="fw-bold mb-3">Newsletter</h6>
+                    <p class="text-muted">Stay updated with community news and platform updates.</p>
+                    <form class="d-flex">
+                        <input type="email" class="form-control me-2" placeholder="Enter your email" required>
+                        <button class="btn btn-primary" type="submit">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: var(--border-color);">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-muted mb-0">&copy; 2025 CivicPulse. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="text-muted mb-0">Made with <i class="fas fa-heart text-danger"></i> for communities</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Enhanced Theme Toggle Script -->
+    <script>
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        updateThemeSelection(currentTheme);
+
+        function toggleThemeMenu() {
+            const menu = document.getElementById('themeMenu');
+            const toggle = document.getElementById('themeToggle');
+            
+            menu.classList.toggle('show');
+            toggle.classList.toggle('active');
+        }
+
+        function setTheme(theme) {
+            const body = document.body;
+            body.classList.add('theme-switching');
+            
+            setTimeout(() => {
+                document.documentElement.setAttribute('data-theme', theme);
+                localStorage.setItem('theme', theme);
+                updateThemeSelection(theme);
+                
+                // Close the dropdown
+                document.getElementById('themeMenu').classList.remove('show');
+                document.getElementById('themeToggle').classList.remove('active');
+                
+                body.classList.remove('theme-switching');
+            }, 100);
+        }
+
+        function updateThemeSelection(theme) {
+            const lightOption = document.getElementById('lightOption');
+            const darkOption = document.getElementById('darkOption');
+            
+            // Remove active class from both options
+            lightOption.classList.remove('active');
+            darkOption.classList.remove('active');
+            
+            // Add active class to current theme
+            if (theme === 'light') {
+                lightOption.classList.add('active');
+            } else {
+                darkOption.classList.add('active');
+            }
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('themeDropdown');
+            const menu = document.getElementById('themeMenu');
+            const toggle = document.getElementById('themeToggle');
+            
+            if (!dropdown.contains(event.target)) {
+                menu.classList.remove('show');
+                toggle.classList.remove('active');
+            }
+        });
+
+        // Add smooth scroll behavior for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add loading animation when clicking buttons
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function() {
+                if (!this.closest('.theme-dropdown')) {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                }
+            });
+        });
+
+        // Add keyboard support for theme dropdown
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const menu = document.getElementById('themeMenu');
+                const toggle = document.getElementById('themeToggle');
+                menu.classList.remove('show');
+                toggle.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
